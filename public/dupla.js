@@ -83,7 +83,7 @@
       key = state.book + "/" + state.page;
     if (key !== currentPage) {
       currentPage = key;
-      text("name", native ? "Livro no KOReader" : b.title);
+      text("name", native ? "Livro no Kindle" : b.title);
       text("page", "Página " + (state.page + 1) + (native ? "" : " de " + b.pages.length));
       if (host) {
         var parent = el("text");
