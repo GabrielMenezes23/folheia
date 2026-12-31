@@ -80,13 +80,17 @@
     return { op: op, id: session.id, key: session.key };
   }
   function update() {
-    var native = !host && state.book === 2, selecting = native && state.selecting === true;
+    var native = !host && state.book === 2, selecting = native && state.selecting === true, kindle = native && state.kindle === true;
     var b = folheiaStories[state.book],
-      key = state.book + "/" + state.page + "/" + selecting;
+      key = state.book + "/" + state.page + "/" + selecting + "/" + kindle;
     if (key !== currentPage) {
       currentPage = key;
       text("name", selecting ? "Kindle conectado" : native ? "Livro no Kindle" : b.title);
       text("page", selecting ? "Abra um livro na estante do Folheia no Kindle." : "Página " + (state.page + 1) + (native ? "" : " de " + b.pages.length));
+      if (kindle) {
+        text("name", "Leitor da Amazon");
+        text("page", selecting ? "Abra um livro na biblioteca do Kindle e toque no centro para fechar os menus." : "Livro detectado. Use as setas para virar a página.");
+      }
       if (host) {
         var parent = el("text");
         parent.textContent = "";
@@ -112,12 +116,19 @@
       if (el(id).value !== String(n)) el(id).value = n;
     });
     var busy = !host && (!connected || selecting || pending !== null || waiting || errors > 0);
-    el("back").disabled = !!busy || state.page === 0;
+    el("back").disabled = !!busy || (!kindle && state.page === 0);
     el("next").disabled = !!busy || (!native && state.page === b.pages.length - 1);
     el("play").disabled = !!busy;
     el("book").disabled = el("speed").disabled = el("limit").disabled = !!busy;
     text("status", selecting ? "Aguardando o livro" : busy ? "Sincronizando…" : state.playing ? state.interval + " s por página" : "Em pausa");
     text("play", state.playing ? "Pausar" : state.page === 0 ? "Iniciar" : "Retomar");
+    if (!host) {
+      text("hint", kindle ? "Modo experimental. O controle pausa ao sair do livro. Desconecte para encerrar a sessão." : connected ? "O controle requer internet." : "O controle usa a internet. Para testar com os contos, abra folheia-eight.vercel.app/pin no navegador do Kindle.");
+      if (kindle) {
+        text("status", selecting ? "Aguardando leitura" : busy ? "Sincronizando…" : state.playing ? "Automático · " + state.interval + " s por página" : "Virada manual");
+        text("play",state.playing ? "Pausar" : "Automático");
+      }
+    }
     text(
       "badge",
       connected ? (host ? "iPhone conectado" : "Leitor conectado") : host ? "Leitor web" : "Controle",
@@ -329,7 +340,7 @@
     api(body, function (r) {
       if (before !== session) return;
       networkBusy = false;
-      nextPoll = Date.now() + (host ? 850 : 1200);
+      nextPoll = Date.now() + (host ? 850 : state.kindle ? 720 : 1200);
       if (r.error === "gone") {
         leave("Sessão encerrada. Conecte novamente para usar o controle.", true);
         return;

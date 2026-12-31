@@ -2,6 +2,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {exchange} from '../lib/sync.mjs';
 const init=()=>({book:0,page:0,interval:45,limit:30,playing:false,seq:0});
+test('Leitor Amazon só aceita comandos de página com o livro aberto e não publica dados do livro',async()=>{
+ const send=setup(),reader=await send('create'),phone=await send('join',{},{pin:reader.pin});
+ const state={...init(),book:2,kindle:true,selecting:true,title:'privado',page:99};
+ assert.ok((await send('approve',reader,{state,confirm:phone.confirm})).connected);
+ const cmd={action:'prev',seq:1,value:null};
+ assert.equal((await send('send',phone,cmd)).error,'wait');
+ const remote=(await send('poll',phone)).state;
+ assert.ok(remote.kindle && remote.selecting && !remote.title && remote.page===0);
+ assert.equal((await send('poll',reader,{state:{...state,kindle:false}})).error,'invalid');
+ assert.ok((await send('poll',reader,{state:{...state,selecting:false}})).connected);
+ assert.ok((await send('send',phone,{...cmd,action:'book',value:1})).error);
+ assert.ok((await send('send',phone,cmd)).sent);
+ assert.equal((await send('poll',reader)).cmd.action,'prev');
+});
 function setup(){
  const db=new Map();
  const send=(op,side={},fields={},time=0)=>exchange(db,{op,id:side.id,key:side.key,...fields},'local',time);
