@@ -30,6 +30,17 @@ test('O PIN expira e a perda da sessão não autoriza controle',async()=>{
  assert.ok((await send('join',{},{pin:one.pin},120001)).error);
  assert.equal((await send('poll',one,{},120001)).error,'gone');
 });
+test('O PIN pode ser autorizado antes do livro, sem enviar comandos à estante',async()=>{
+ const send=setup(), reader=await send('create');
+ const phone=await send('join',{},{pin:reader.pin});
+ const state={...init(),book:2,selecting:true};
+ assert.ok((await send('approve',reader,{confirm:phone.confirm,state})).connected);
+ assert.equal((await send('poll',phone)).state.selecting,true);
+ const next={action:'next',seq:1,value:null};
+ assert.equal((await send('send',phone,next)).error,'wait');
+ assert.equal((await send('poll',reader,{state:{...state,selecting:false}})).cmd,null);
+ assert.equal((await send('send',phone,next)).sent,true);
+});
 test('O controle do KOReader não publica metadados nem permite trocar o livro',async()=>{
  const send=setup(),one=await send('create');
  const pair=await send('join',{},{pin:one.pin});

@@ -1,6 +1,7 @@
 "use strict";
 (function () {
   var host = document.body.className === "reader",
+    direct = host && /^\/pin\/?$/.test(location.pathname),
     panel = host ? "settings" : "login";
   var session = null,
     connected = false,
@@ -39,6 +40,7 @@
   }
   function screen(name) {
     panel = name;
+    if (direct) document.body.setAttribute("data-pin",name);
     var pages = ["settings", "login", "confirm", "offer", "controller", "reading"];
     for (var j = 0; j < pages.length; j++) show(pages[j], pages[j] === name);
     show("hint", name === "settings" || name === "login" || name === "controller");
@@ -78,13 +80,13 @@
     return { op: op, id: session.id, key: session.key };
   }
   function update() {
-    var native = !host && state.book === 2;
+    var native = !host && state.book === 2, selecting = native && state.selecting === true;
     var b = folheiaStories[state.book],
-      key = state.book + "/" + state.page;
+      key = state.book + "/" + state.page + "/" + selecting;
     if (key !== currentPage) {
       currentPage = key;
-      text("name", native ? "Livro no Kindle" : b.title);
-      text("page", "Página " + (state.page + 1) + (native ? "" : " de " + b.pages.length));
+      text("name", selecting ? "Kindle conectado" : native ? "Livro no Kindle" : b.title);
+      text("page", selecting ? "Abra um livro na estante do Folheia no Kindle." : "Página " + (state.page + 1) + (native ? "" : " de " + b.pages.length));
       if (host) {
         var parent = el("text");
         parent.textContent = "";
@@ -109,12 +111,12 @@
       var n = state[id === "speed" ? "interval" : id];
       if (el(id).value !== String(n)) el(id).value = n;
     });
-    var busy = !host && (!connected || pending !== null || waiting || errors > 0);
+    var busy = !host && (!connected || selecting || pending !== null || waiting || errors > 0);
     el("back").disabled = !!busy || state.page === 0;
     el("next").disabled = !!busy || (!native && state.page === b.pages.length - 1);
     el("play").disabled = !!busy;
     el("book").disabled = el("speed").disabled = el("limit").disabled = !!busy;
-    text("status", busy ? "Sincronizando…" : state.playing ? state.interval + " s por página" : "Em pausa");
+    text("status", selecting ? "Aguardando o livro" : busy ? "Sincronizando…" : state.playing ? state.interval + " s por página" : "Em pausa");
     text("play", state.playing ? "Pausar" : state.page === 0 ? "Iniciar" : "Retomar");
     text(
       "badge",
@@ -192,6 +194,10 @@
     state.seq = 0;
     lastSent = "";
     until = 0;
+    if (!host) {
+      state = { book: 0, page: 0, interval: 45, limit: 30, playing: false, seq: 0 };
+      currentPage = "";
+    }
     if (!host) el("pin").value = "";
     if (host) text("pin", "");
     if (!host || panel !== "reading") screen(host ? "settings" : "login");
@@ -241,6 +247,7 @@
       btn.disabled = false;
       text(btn.id, host ? "Conectar iPhone" : "Conectar");
       if (!r.key) {
+        if (host && direct) screen("settings");
         note(
           r.error === "pin"
             ? "PIN incorreto, em uso ou expirado. Confira a tela do leitor."
@@ -463,4 +470,8 @@
   });
   update();
   setInterval(cycle, 200);
+  if (direct) {
+    screen("offer");
+    start();
+  }
 })();

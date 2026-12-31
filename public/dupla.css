@@ -1,6 +1,29 @@
 * {
   box-sizing: border-box;
 }
+body[data-pin="offer"] #offer h2,
+body[data-pin="offer"] #offer p:nth-of-type(2) {
+  display: none;
+}
+body[data-pin="offer"] #offer {
+  padding-top: 10vh;
+}
+body[data-pin="offer"] #offer .link {
+  display: block;
+  font-size: 1.12em;
+  overflow-wrap: anywhere;
+}
+body[data-pin="offer"] #pin {
+  border: none;
+  letter-spacing: 0.065em;
+  padding: 0;
+  margin: 32px 0 20px;
+  font: bold 16vw/1.12 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media(min-width: 600px) {
+  body[data-pin="offer"] #pin { font-size: 96px; }
+}
 body {
   margin: 0;
   background: white;

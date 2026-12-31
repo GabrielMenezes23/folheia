@@ -3,6 +3,7 @@
   "outputDirectory": "public",
   "regions": ["iad1"],
   "rewrites": [
+    { "source": "/pin", "destination": "/k.html" },
     { "source": "/k", "destination": "/k.html" },
     { "source": "/i", "destination": "/i.html" }
   ],
