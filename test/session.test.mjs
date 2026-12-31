@@ -30,3 +30,20 @@ test('O PIN expira e a perda da sessão não autoriza controle',async()=>{
  assert.ok((await send('join',{},{pin:one.pin},120001)).error);
  assert.equal((await send('poll',one,{},120001)).error,'gone');
 });
+test('O controle do KOReader não publica metadados nem permite trocar o livro',async()=>{
+ const send=setup(),one=await send('create');
+ const pair=await send('join',{},{pin:one.pin});
+ const state={...init(),book:2,page:350,title:"privado",file:"local",cover:"imagem"};
+ assert.equal((await send('approve',one,{state,confirm:pair.confirm})).connected,true);
+ assert.ok((await send('send',pair,{action:'book',value:1,seq:1})).error);
+ const share=(await send('poll',pair)).state;
+ assert.equal(share.page,350);
+ assert.equal(share.book,2);
+ assert.ok(!('file' in share || 'cover' in share || 'title' in share));
+ assert.ok((await send('send',pair,{action:'next',value:null,seq:1})).sent);
+ assert.equal((await send('poll',one)).cmd.action,'next');
+ assert.ok((await send('poll',one,{state:init()})).error);
+ assert.equal((await send('poll',one,{},9000)).cmd,null);
+ assert.ok((await send('close',pair)).closed);
+ assert.equal((await send('poll',one)).error,'gone');
+});

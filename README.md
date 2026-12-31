@@ -2,9 +2,30 @@
 
 Experimente a leitura automática e um controle de páginas pelo celular. A demonstração funciona no navegador, em português, com dois contos originais.
 
-**O endereço principal mostra a simulação em uma única aba.** Para testar o controle em aparelhos diferentes, abra [o leitor web](https://folheia-eight.vercel.app/k) em um navegador e [o controle](https://folheia-eight.vercel.app/i) no outro. O Folheia não instala software no sistema do Kindle, não acessa a conta Amazon e só vira as páginas dos contos do próprio site.
+**O endereço principal mostra uma simulação.** Há também um [plugin experimental para KOReader](#plugin-para-koreader) e um [leitor web](https://folheia-eight.vercel.app/k) que abre os dois contos. Ambos podem usar o [controle pelo celular](https://folheia-eight.vercel.app/i). O Folheia não acessa a conta Amazon, não altera o firmware e não comanda o leitor original ou o Kindle Unlimited.
 
-## Dois aparelhos
+## Plugin para KOReader
+
+O pacote `folheia.koplugin` requer um aparelho com KOReader já instalado e funcionando. Não é uma atualização do Kindle. O Kindle original não instala esse ZIP pelo Send to Kindle. Nenhuma etapa do plugin faz o desbloqueio do aparelho.
+
+### Instalar com o KOReader já disponível
+
+1. Se já usa o [Storefront](https://github.com/ultimatejimmy/storefront.koplugin), selecione **Install plugin from GitHub**. Preencha **Repository owner** com `GabrielMenezes23` e **Repository name** com `folheia`. Confira o nome do plugin antes de confirmar. A disponibilidade da opção depende da versão do Storefront.
+2. Se preferir a cópia manual, com o KOReader fechado, extraia o ZIP de forma que o arquivo principal fique em `koreader/plugins/folheia.koplugin/main.lua`. Não substitua a pasta inteira de plugins. O arquivo `_meta.lua` deve ficar junto de `main.lua`.
+3. Reinicie o KOReader, abra um EPUB ou PDF compatível e procure **Folheia** no menu de navegação do livro. Se necessário, ative-o no gerenciador de plugins. Desligue a função Autoturn do KOReader antes de iniciar o temporizador do Folheia.
+4. Selecione 5 segundos e inicie a leitura para conferir a virada. O relógio de páginas funciona sem internet. Use **Pausar** para interromper. A suspensão interrompe a leitura automática e o controle remoto.
+
+### Controle opcional
+
+Com Wi-Fi e internet, use **Folheia → Conectar iPhone → Continuar** e abra [o controle](https://folheia-eight.vercel.app/i) no celular. Informe o PIN e compare os quatro algarismos antes de autorizar no leitor. O controle dura até uma hora. Desconecte-o quando não precisar. Se a rede cair, o temporizador local continua. O modo remoto consome mais bateria.
+
+A versão do plugin envia apenas os dados de sessão, a página, o intervalo, o temporizador e o estado da leitura para o serviço HTTPS. Título, texto, nome de arquivo e capa ficam no aparelho. Troque os livros no KOReader. O plugin precisa de uma versão com LuaSec, certificados de confiança e subprocessos do KOReader para o modo remoto. Se o pareamento falhar, não desative as verificações de certificado.
+
+Para remover, desconecte o controle, pause e desative o Folheia pelo gerenciador de plugins. Para apagar os arquivos, feche o KOReader e remova apenas `folheia.koplugin` da pasta de plugins.
+
+**Validação** — O teste `luajit test/folheia.lua` usa interfaces simuladas do KOReader. `npm test` verifica o protocolo do serviço. Ainda falta validar a instalação, o consumo e as viradas em um Kindle físico.
+
+## Dois aparelhos com o leitor web
 
 1. No leitor web, escolha **Conectar iPhone**. No celular, informe o PIN de seis dígitos dentro de dois minutos.
 2. Confira se os quatro números de confirmação são iguais e só então toque em **Autorizar iPhone** no leitor.

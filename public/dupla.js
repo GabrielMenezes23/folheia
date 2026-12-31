@@ -78,12 +78,13 @@
     return { op: op, id: session.id, key: session.key };
   }
   function update() {
+    var native = !host && state.book === 2;
     var b = folheiaStories[state.book],
       key = state.book + "/" + state.page;
     if (key !== currentPage) {
       currentPage = key;
-      text("name", b.title);
-      text("page", "Página " + (state.page + 1) + " de " + b.pages.length);
+      text("name", native ? "Livro no KOReader" : b.title);
+      text("page", "Página " + (state.page + 1) + (native ? "" : " de " + b.pages.length));
       if (host) {
         var parent = el("text");
         parent.textContent = "";
@@ -92,10 +93,15 @@
           p.textContent = line;
           parent.appendChild(p);
         });
-      } else {
+      } else if (!native) {
         el("cover").src = b.image;
         el("cover").className = state.book ? "moon" : "";
         el("cover").alt = "Capa de " + b.title;
+      }
+      if (!host) {
+        show("cover", !native);
+        show("book", !native);
+        document.querySelector('label[for="book"]').hidden = native;
       }
       if (panel === "reading") window.scrollTo(0, 0);
     }
@@ -105,7 +111,7 @@
     });
     var busy = !host && (!connected || pending !== null || waiting || errors > 0);
     el("back").disabled = !!busy || state.page === 0;
-    el("next").disabled = !!busy || state.page === b.pages.length - 1;
+    el("next").disabled = !!busy || (!native && state.page === b.pages.length - 1);
     el("play").disabled = !!busy;
     el("book").disabled = el("speed").disabled = el("limit").disabled = !!busy;
     text("status", busy ? "Sincronizando…" : state.playing ? state.interval + " s por página" : "Em pausa");
