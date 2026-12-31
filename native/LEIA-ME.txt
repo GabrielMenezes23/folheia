@@ -1,0 +1,54 @@
+FOLHEIA    /    LEITOR NATIVO 0.5.2 EXPERIMENTAL
+
+Para controlar um livro aberto no leitor original da Amazon
+1. Com Wi-Fi e internet, abra Folheia Kindle na biblioteca.
+2. No iPhone, acesse https://folheia-eight.vercel.app/i no Safari.
+3. Digite o PIN, compare os quatro números e autorize no Kindle.
+4. A janela de conexão fecha. Aguarde a tela do Kindle voltar e abra
+   um livro na biblioteca da Amazon. Não abra o Folheia de novo.
+5. Aguarde o controle mostrar Livro detectado. Teste a seta direita,
+   depois a esquerda. Use Automático apenas se as duas funcionarem.
+6. Toque em Desconectar no iPhone ao terminar. A sessão se encerra
+   em até uma hora, ou após três minutos sem detectar uma leitura.
+
+O controle temporário roda separado da janela de conexão. Não inicia
+com o aparelho. Se a tela não voltar, toque em Desconectar no iPhone.
+Este modo é experimental. A detecção da janela e o suporte às teclas
+de página dependem da versão do sistema. O painel não vê a tela e não
+confirma se a página mudou. O Folheia não importa arquivos neste modo.
+O serviço recebe o estado de leitura ativa, ajustes do temporizador e
+dados temporários da sessão. Não recebe o conteúdo ou o título.
+Se aparecer Aguardando leitura, confirme que o livro está aberto, feche
+os menus e confira o Wi-Fi.
+
+Este é um aplicativo Linux ARMv7 independente do KOReader. Ele requer uma
+sessão gráfica X11 compatível e um iniciador de aplicativos já funcional
+com suporte a extensões KUAL. Só copiar a pasta para o armazenamento de um
+Kindle original não faz o Folheia aparecer na biblioteca. O pacote não
+desbloqueia o aparelho e não substitui o leitor original.
+
+Adaptar ao meu ritmo
+Com o livro aberto, ative a opção no iPhone ao começar uma página.
+Avance com a seta direita do Folheia ao terminar cada página.
+Após três avanços válidos, a virada automática usa a mediana dos tempos.
+O Kindle mede quando recebe o comando. Atrasos da rede influenciam a
+estimativa. A faixa válida vai de 8 segundos a 3 minutos. Retornos e
+viradas automáticas não contam como amostras. Toques diretamente no
+Kindle não entram no cálculo. O Folheia não lê o histórico da Amazon.
+
+Avançar antes da virada automática reduz o próximo intervalo. Voltar
+até 8 segundos após uma virada dá mais tempo. Pausar, sair do livro
+ou desativar a chave encerra a adaptação. O intervalo resultante segue
+disponível durante a sessão. Só o intervalo e o indicador de progresso
+da medição são compartilhados com o painel, sem os tempos individuais.
+O limite de leitura começa assim que a primeira sequência automática
+é iniciada. Para medir de novo, ative a opção no início de outra página.
+
+O único atalho de biblioteca deste pacote é documents/Folheia-Kindle.sh.
+O registro local extensions/folheia/inicio.log guarda etapas da conexão
+e identificação técnica do aplicativo em foco, sem PIN ou conteúdo.
+
+Remoção
+Desconecte o iPhone e feche o Folheia. Guarde uma cópia da pasta
+extensions/folheia, inclusive livros e leitura.json de versões anteriores.
+Remova apenas documents/Folheia-Kindle.sh e extensions/folheia.

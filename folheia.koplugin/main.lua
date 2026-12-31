@@ -192,19 +192,48 @@ end
 
 local endpoint = "https://folheia-eight.vercel.app/api/sync"
 
-local function post(data)
+-- The Kindle build of LuaSec 1.3.2 validates the chain, but its HTTPS
+-- wrapper does not check host names. Only this fixed origin is allowed.
+local function secureSocket(https, ca)
+    local create = https.tcp{
+        verify = "peer", cafile = ca, protocol = "any",
+        options = {"all", "no_sslv2", "no_sslv3", "no_tlsv1", "no_tlsv1_1"},
+    }
+    return function()
+        local conn = create()
+        local connect = conn.connect
+        function conn:connect(host, port)
+            if host ~= "folheia-eight.vercel.app" or tonumber(port) ~= 443 then
+                return nil, "Unexpected origin"
+            end
+            local ok, err = connect(self, host, port)
+            if not ok then return nil, err end
+            local cert = self:getpeercertificate()
+            local extensions = cert and cert:extensions()
+            local san = extensions and extensions["2.5.29.17"]
+            for _, name in ipairs(san and san.dNSName or {}) do
+                if name:lower() == host or name:lower() == "*.vercel.app" then
+                    return 1
+                end
+            end
+            return nil, "Certificate name mismatch"
+        end
+        return conn
+    end
+end
+
+local function post(data, ca)
     local https = require("ssl.https")
-    local ssl = require("ssl")
+    local http = require("socket.http")
     local ltn12 = require("ltn12")
     local json = require("json")
-    local ca = ssl.get_system_ca and ssl.get_system_ca()
-    if not ca then return "" end
+    if http.PROXY or not ca then return "" end
     local bytes = json.encode(data)
     local chunks = {}
     local size = 0
     https.TIMEOUT = 6
-    local _, status = https.request{
-        url = endpoint, method = "POST", verify = "peer", cafile = ca, redirect = false,
+    local _, status = http.request{
+        url = endpoint, method = "POST", create = secureSocket(https, ca), redirect = false,
         headers = { ["Content-Type"]="application/json", ["Content-Length"]=tostring(#bytes) },
         source = ltn12.source.string(bytes),
         sink = function(part)
@@ -226,8 +255,9 @@ function Folheia:request(payload, callback)
     local json = require("json")
     local generation = self.generation
     local started = clock()
+    local ca = self.path and (self.path .. "/cacert.pem")
     local success, pid, fd = pcall(util.runInSubProcess, function(_, pipe)
-        local ok, bytes = pcall(post, payload)
+        local ok, bytes = pcall(post, payload, ca)
         util.writeToFD(pipe, ok and bytes or "", true)
     end, true)
     if not success or not pid or not fd or pid <= 0 then callback(nil); return end

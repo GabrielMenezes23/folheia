@@ -5,3 +5,9 @@ node_modules/
 *.log
 coverage/
 *.local
+/dist/
+native/leitura.json
+native/leitura.tmp
+native/livros/
+native/folheia
+native/folheia.exe

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension>
+  <information>
+    <name>Folheia</name>
+    <version>0.5.2</version>
+    <author>Folheia</author>
+    <id>app.folheia.reader</id>
+  </information>
+  <menus><menu type="json" dynamic="true">menu.json</menu></menus>
+</extension>
