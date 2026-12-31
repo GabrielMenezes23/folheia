@@ -249,6 +249,7 @@
     var before = session,
       body = auth("send");
     body.action = action;
+    if (state.kindle) body.ack = true;
     body.value = typeof n === "number" ? n : null;
     body.seq = state.seq + 1;
     pending = body.seq;
@@ -274,10 +275,16 @@
         leave("Sessão encerrada. Gere um novo PIN no leitor.", true);
         return;
       }
-      if (r.sent && state.seq < r.seq) waiting = Date.now() + 9500;
+      if (r.sent && r.state && r.state.seq >= body.seq && r.state.seq >= state.seq) {
+        state = r.state;
+        waiting = 0;
+        errors = 0;
+        note("");
+      } else if (r.sent && state.seq < r.seq) waiting = Date.now() + 9500;
       if (r.error && state.seq < body.seq) note("Comando não confirmado. Confira a conexão e tente de novo.");
-      nextPoll = 0;
+      nextPoll = r.sent && r.state ? Date.now()+2200 : 0;
       update();
+      if (waiting) poll();
     }
     submit();
   }
@@ -353,7 +360,7 @@
   }
   function poll() {
     var before = session;
-    if (!session || networkBusy || document.hidden || Date.now() < nextPoll) return;
+    if (!session || networkBusy || document.hidden || Date.now() < nextPoll || (state.kindle && pending !== null)) return;
     if (Date.now() > until) {
       leave("Sessão expirada. Conecte novamente para usar o controle.");
       return;
@@ -365,7 +372,7 @@
     api(body, function (r) {
       if (before !== session) return;
       networkBusy = false;
-      nextPoll = Date.now() + (host ? 850 : state.kindle ? 720 : 1200);
+      nextPoll = Date.now() + (host ? 850 : state.kindle ? (waiting ? 120 : state.selecting ? 620 : 2200) : 1200);
       if (r.error === "gone") {
         leave("Sessão encerrada. Conecte novamente para usar o controle.", true);
         return;
