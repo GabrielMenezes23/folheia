@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4e4de" />
+    <title>Folheia · Prévia interativa</title>
+    <meta
+      name="description"
+      content="Teste a leitura automática, troque a capa de dois contos e experimente o controle pelo iPhone em uma demonstração interativa."
+    />
+    <meta name="apple-mobile-web-app-title" content="Folheia" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body data-tab="kind">
+    <svg
+      aria-hidden="true"
+      style="width: 0; height: 0; position: absolute"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="u-wifi" viewBox="0 0 24 19">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M1 6Q12-3 23 6l-2.5 2.8a13 13 0 0 0-17 0zm4 4.7q7-6.4 14 0l-2.5 2.8q-4.5-4-9 0zM9 15q3-2.5 6 0l-3 3.5Z"
+          />
+        </symbol>
+        <symbol id="u-battery" viewBox="0 0 24 12">
+          <rect x="1" y="1" width="20" height="10" rx="2.7" fill="none" stroke="currentColor" />
+          <rect x="2.7" y="2.7" width="15.3" height="6.6" rx="1.2" fill="currentColor" />
+          <path d="M22 4v4q3-2 0-4" fill="currentColor" />
+        </symbol>
+        <symbol id="u-signal" viewBox="0 0 15 13">
+          <path fill="currentColor" d="M0 9h3v4H0zm4-3h3v7H4zm4-3h3v10H8zm4-3h3v13h-3z" />
+        </symbol>
+        <symbol id="u-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="u-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+        <symbol id="u-chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        <symbol id="u-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+        <symbol id="u-play" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            d="M6 4.5q0-2 1.7-1L20 11q1.5 1 0 2L7.7 20.5q-1.7 1-1.7-1Z"
+          />
+        </symbol>
+        <symbol id="u-pause" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M5 4q0-1 1-1h3q1 0 1 1v16q0 1-1 1H6q-1 0-1-1zm9 0q0-1 1-1h3q1 0 1 1v16q0 1-1 1h-3q-1 0-1-1z"
+          />
+        </symbol>
+        <symbol id="u-edit" viewBox="0 0 24 24">
+          <path d="m15 5 4 4M4 15 16 3a2.3 2.3 0 0 1 3.3 0l1.6 1.5a2.3 2.3 0 0 1 0 3.2L8.5 20 3 21z" />
+        </symbol>
+        <symbol id="u-refresh" viewBox="0 0 24 24"><path d="M3.5 10a8.6 8.6 0 1 1 1.2 7.2M3 4v6h6" /></symbol>
+        <symbol id="u-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.25" />
+          <path d="M12 16v-5h-1m1-4h.01" />
+        </symbol>
+        <symbol id="u-question" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.25" />
+          <path d="M9.5 9a2.55 2.55 0 1 1 4 2.2Q12 12 12 13.5m0 3h.01" />
+        </symbol>
+        <symbol id="u-phone" viewBox="0 0 24 24">
+          <rect x="5.3" y="2" width="13.4" height="20" rx="3" />
+          <path d="M10.5 18.7h3" />
+        </symbol>
+        <symbol id="u-kindle" viewBox="0 0 24 24">
+          <rect x="4" y="2" width="16" height="20" rx="2.5" />
+          <path d="M8 17h8" />
+        </symbol>
+        <symbol id="u-timer" viewBox="0 0 24 24">
+          <path d="M12 2h.6a8.9 8.9 0 1 0 9.4 10A8.2 8.2 0 0 1 12 2Z" />
+          <path d="m17.5 2 .9 2.9 2.6.7-2.6.6-.9 2.8-.8-2.8-2.7-.6 2.7-.7z" stroke-width="1.1" />
+        </symbol>
+        <symbol id="u-touch" viewBox="0 0 24 24">
+          <path
+            d="M5 10a5.4 5.4 0 1 1 9.6-3.5M8 15V7a1.7 1.7 0 0 1 3.4 0v5-1a1.55 1.55 0 0 1 3.1 0v1.6-.7a1.55 1.55 0 0 1 3.1 0v1.5c0-2.3 3-2 3-.1v3.9L19 22H10l-6.5-7q-1.4-2.3 1-2.6Q5.3 12.3 8 15Z"
+          />
+        </symbol>
+        <symbol id="u-spark" viewBox="0 0 24 24">
+          <path d="M10 5c.9 6.4 2.5 7.9 8 9-5.8.7-7 2.6-8 8-1-5.7-2.4-8-8-8 5-.9 7-2.5 8-9Z" />
+          <path
+            d="M18 2c.6 3.2 1.1 3.8 4 4-2.9.5-3.4 1.2-4 4-.6-2.8-1.2-3.5-4-4 2.9-.4 3.5-.9 4-4Z"
+            stroke-width="1.3"
+          />
+        </symbol>
+        <symbol id="u-sliders" viewBox="0 0 24 24">
+          <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
+          <circle cx="9.5" cy="7" r="2.5" />
+          <circle cx="14.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="u-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="13" r="8.3" />
+          <path d="M10 1.5h4M12 5V1.5m6 5 1.5-1.5M12 9v4l3 1.5" />
+        </symbol>
+        <symbol id="u-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+        <symbol id="u-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14" /></symbol>
+        <symbol id="u-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="u-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" /></symbol>
+        <symbol id="u-logo" viewBox="0 0 40 38">
+          <path
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.85"
+            d="M20 34Q12 29 2 30V14l4 1m14 19q9-5 18-4V14l-4 1M20 33V18Q15 12 6 11v15q8 .5 14 7 6-6.5 14-7V11q-9 1-14 7"
+          />
+          <path fill="currentColor" d="M20 0q1 7 6 7-5 1-6 7-1-6-6-7 5 0 6-7Z" />
+        </symbol>
+        <g id="leaf" fill="currentColor">
+          <path d="M0 600Q112 463 192 217T375-8" stroke="currentColor" fill="none" stroke-width="8" />
+          <path
+            d="M108 437C24 394 17 288-4 200q163 106 112 237m54-130Q55 229 66 21q159 177 96 286m51-142q-87-74-26-198 73 124 26 198m-91 219C191 260 270 302 391 233q-83 125-269 151m56-148Q262 97 468 95 376 218 178 236M72 485q112-85 240-71Q235 519 72 485M268 66Q344-29 492-5 417 65 268 66"
+          />
+        </g>
+      </defs>
+    </svg>
+    <div class="outside" aria-hidden="true">
+      <svg viewBox="0 0 560 680"><use href="#leaf" /></svg
+      ><svg class="right" viewBox="0 0 560 680"><use href="#leaf" /></svg>
+    </div>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" class="mark"><use href="#u-logo" /></svg>
+        <h1>Folheia</h1>
+        <small>Prévia interativa</small>
+      </div>
+      <div class="tools">
+        <button id="library" aria-label="Livros e capas" title="Livros e capas">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 3v18m4-18v18m4-18v18m4-17 5 16m-5-12 3-1M3 6h4m-4 12h4" /></svg
+          ><span>Livros e capas</span></button
+        ><button id="restart" aria-label="Reiniciar prévia" title="Reiniciar prévia">
+          <svg aria-hidden="true" class="icon"><use href="#u-refresh" /></svg><span>Reiniciar</span></button
+        ><button class="help" id="instructions" aria-label="Como testar" title="Como testar">
+          <svg aria-hidden="true" class="icon"><use href="#u-question" /></svg><span>Como testar</span>
+        </button>
+      </div>
+    </header>
+    <nav aria-label="Tela simulada">
+      <button data-tab="kind" aria-pressed="true">
+        <svg aria-hidden="true" class="icon"><use href="#u-kindle" /></svg>Kindle</button
+      ><button data-tab="iphone" aria-pressed="false">
+        <svg aria-hidden="true" class="icon"><use href="#u-phone" /></svg>iPhone<span
+          class="pulse"
+          hidden
+        ></span>
+      </button>
+    </nav>
+    <main>
+      <div class="stage">
+        <section class="device kind" aria-label="Prévia do Kindle">
+          <svg class="skin" viewBox="0 0 470 664" aria-hidden="true">
+            <defs>
+              <path
+                id="star"
+                fill="currentColor"
+                d="M0-1.45C.12-.37 .33-.1 1 0 .31.1.11.31 0 1.45-.12.36-.29.11-1 0-.33-.12-.11-.37 0-1.45Z"
+              />
+              <g
+                id="bow"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M-2 0C-19-24-41-21-39-8-36 6-8-2-2 1m4-1c17-24 39-21 37-8C36 6 8-2 2 1M-3-1q-13-11-24-9M3-1q13-11 24-9"
+                />
+                <path
+                  d="M-3 1C-22 7-8 22-28 27-14 25-14 17-10 13Q-3 7-2 2M3 1C22 7 8 22 28 27 14 25 14 17 10 13Q3 7 2 2"
+                />
+                <rect x="-3" y="-3" width="6" height="6" rx="2" />
+              </g>
+            </defs>
+            <use href="#star" transform="translate(21 20) scale(12)" />
+            <use href="#star" transform="translate(63 10) scale(4)" />
+            <use href="#star" transform="translate(124 20) scale(7)" />
+            <use href="#star" transform="translate(175 7) scale(4)" />
+            <use href="#star" transform="translate(328 16) scale(6)" />
+            <use href="#star" transform="translate(378 7) scale(4)" />
+            <use href="#star" transform="translate(428 18) scale(8)" />
+            <use href="#star" transform="translate(452 31) scale(3)" />
+            <use href="#star" transform="translate(12 80) scale(5)" />
+            <use href="#star" transform="translate(21 146) scale(4)" />
+            <use href="#star" transform="translate(9 215) scale(9)" />
+            <use href="#star" transform="translate(20 257) scale(3)" />
+            <use href="#star" transform="translate(14 340) scale(6)" />
+            <use href="#star" transform="translate(10 425) scale(3)" />
+            <use href="#star" transform="translate(13 493) scale(9)" />
+            <use href="#star" transform="translate(22 549) scale(4)" />
+            <use href="#star" transform="translate(12 605) scale(4)" />
+            <use href="#star" transform="translate(29 627) scale(9)" />
+            <use href="#star" transform="translate(69 649) scale(5)" />
+            <use href="#star" transform="translate(109 617) scale(7)" />
+            <use href="#star" transform="translate(173 644) scale(11)" />
+            <use href="#star" transform="translate(302 652) scale(6)" />
+            <use href="#star" transform="translate(374 615) scale(5)" />
+            <use href="#star" transform="translate(426 636) scale(10)" />
+            <use href="#star" transform="translate(456 601) scale(5)" />
+            <use href="#star" transform="translate(461 565) scale(3)" />
+            <use href="#star" transform="translate(460 475) scale(8)" />
+            <use href="#star" transform="translate(449 384) scale(3)" />
+            <use href="#star" transform="translate(460 300) scale(6)" />
+            <use href="#star" transform="translate(451 266) scale(4)" />
+            <use href="#star" transform="translate(460 199) scale(9)" />
+            <use href="#star" transform="translate(455 91) scale(7)" />
+            <g stroke="currentColor" opacity=".55">
+              <path d="M78 0v664M83 0v664M197 0v664M202 0v664M268 0v664M273 0v664M392 0v664M397 0v664" />
+            </g>
+            <use href="#bow" transform="translate(235 16) scale(.94)" />
+            <use href="#bow" transform="translate(235 628) scale(1.32)" />
+            <use href="#bow" transform="translate(14 393) rotate(24) scale(.9)" />
+            <use href="#bow" transform="translate(460 140) rotate(-33) scale(.78)" />
+            <use href="#bow" transform="translate(363 658) rotate(-14) scale(.67)" />
+            <use href="#bow" transform="translate(117 660) rotate(18) scale(.73)" />
+          </svg>
+          <div class="kscreen">
+            <div class="status" aria-hidden="true">
+              <span class="time">9:03</span>
+              <div>
+                <svg aria-hidden="true" class="wifi"><use href="#u-wifi" /></svg><span>92%</span
+                ><svg aria-hidden="true" class="battery"><use href="#u-battery" /></svg>
+              </div>
+            </div>
+            <div id="kpanel" class="kpanel">
+              <div class="intro">
+                <svg
+                  viewBox="0 0 120 64"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M60 57Q45 50 25 51l-6-22 8 .3m33 27.7q15-7 35-6l6-22-8 .3M60 57Q48 47 29 47l-6-23 7 1m30 32q12-10 31-10l6-23-7 1M60 57Q49 44 33 43l-5-24q23 3 32 16 9-13 32-16l-5 24Q71 44 60 57V35"
+                  />
+                  <path
+                    stroke-width="1"
+                    d="M35 26q13 2 19 11m-18-6q12 2 18 11m31-16q-13 2-19 11m18-6q-12 2-18 11M39 52q14 6 21 5 8 1 21-5"
+                  />
+                  <path
+                    fill="currentColor"
+                    stroke="none"
+                    d="M60 0q1 13 9 14-8 1-9 14-1-13-9-14 8-1 9-14M15 7q0 8 6 9-6 0-6 9-1-9-6-9 5-1 6-9m91 26q1 6 6 7-5 0-6 8-1-8-6-8 5-1 6-7M76 10q1 5 4 5-3 0-4 5-1-5-4-5 3 0 4-5M7 37q0 5 4 6-4 0-4 6-1-6-5-6 4-1 5-6"
+                  />
+                  <path
+                    d="M98 5c-10 8-1 18 7 10-6 1-10-5-7-10ZM45 18l-3-6m29 12 3-3M33 13l-2-2m80 13h.4M72 6h.3M15 51h.3M48 5h.3M107 5h.3"
+                  />
+                </svg>
+                <h2>Leitura automática</h2>
+              </div>
+              <div class="klabel">Tempo por página</div>
+              <div class="presets" role="group" aria-label="Tempo por página">
+                <button data-preset="30" aria-pressed="false" aria-label="30 segundos">30 s</button
+                ><button data-preset="45" aria-pressed="false" aria-label="45 segundos">45 s</button
+                ><button data-preset="60" aria-pressed="false" aria-label="60 segundos">60 s</button>
+                <button id="custom" aria-label="Personalizar tempo" title="Personalizar tempo">
+                  <svg aria-hidden="true" class="icon"><use href="#u-edit" /></svg>
+                </button>
+              </div>
+              <button
+                type="button"
+                class="row"
+                id="smart"
+                role="switch"
+                aria-checked="false"
+                aria-label="Ajustar ao meu ritmo"
+              >
+                <svg aria-hidden="true" class="icon"><use href="#u-spark" /></svg
+                ><span>Ajustar ao meu ritmo<span class="detail" hidden></span></span
+                ><span aria-hidden="true" class="toggle"></span>
+              </button>
+              <button
+                type="button"
+                class="row"
+                id="touch"
+                role="switch"
+                aria-checked="false"
+                aria-label="Pausar ao tocar"
+              >
+                <svg aria-hidden="true" class="icon"><use href="#u-touch" /></svg
+                ><span>Pausar ao tocar<span class="detail" hidden></span></span
+                ><span aria-hidden="true" class="toggle"></span>
+              </button>
+              <button class="row" id="ksnooze">
+                <svg aria-hidden="true" class="icon"><use href="#u-timer" /></svg>Parar após<span class="end"
+                  ><span class="duration">30 min</span
+                  ><svg aria-hidden="true" class="icon"><use href="#u-chev" /></svg
+                ></span>
+              </button>
+              <button
+                type="button"
+                class="row"
+                id="kphone"
+                role="switch"
+                aria-checked="false"
+                aria-label="Controle pelo iPhone"
+              >
+                <svg aria-hidden="true" class="icon"><use href="#u-phone" /></svg
+                ><span>Controle pelo iPhone<span class="detail">Conectado via Wi-Fi</span></span
+                ><span aria-hidden="true" class="toggle"></span>
+              </button>
+              <button class="kprimary" id="start">
+                <svg aria-hidden="true" class="icon"><use href="#u-play" /></svg>Iniciar leitura
+              </button>
+            </div>
+            <div hidden id="reading" class="kreading">
+              <div class="between">
+                <button class="kback" id="settings">
+                  <svg aria-hidden="true" class="icon"><use href="#u-sliders" /></svg>Ajustes</button
+                ><span id="readState"></span><button class="ksmall" id="exit">Encerrar</button>
+              </div>
+              <div class="paper" id="page">
+                <h3 id="ktitle">A casa das marés</h3>
+                <div id="story"></div>
+                <span class="orn" aria-hidden="true">· ✧ ·</span>
+              </div>
+              <p id="kprogress" class="pagemeta"></p>
+              <div class="navbuttons">
+                <button data-step="-1" id="kprev" aria-label="Página anterior">
+                  <svg aria-hidden="true" class="icon"><use href="#u-prev" /></svg></button
+                ><button id="kplay"></button
+                ><button data-step="1" id="knext" aria-label="Próxima página">
+                  <svg aria-hidden="true" class="icon"><use href="#u-next" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="pair" id="kpair" hidden>
+              <div class="between">
+                <button id="cancel" class="kback">
+                  <svg aria-hidden="true" class="icon"><use href="#u-prev" /></svg>Cancelar</button
+                ><span>Controle pelo iPhone</span>
+              </div>
+              <div class="paircenter">
+                <span class="big"
+                  ><svg aria-hidden="true" class="icon"><use href="#u-phone" /></svg
+                ></span>
+                <h3>Conectar o iPhone</h3>
+                <p>Digite no iPhone da prévia o código abaixo. Use a mesma aba do navegador.</p>
+                <div class="code" id="code"></div>
+                <span id="expires" class="note"></span>
+                <p class="note">O PIN não conecta aparelhos reais.</p>
+              </div>
+              <button class="kprimary" id="showphone">
+                Ir para a tela do iPhone<svg aria-hidden="true" class="icon"><use href="#u-next" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="device iphone" aria-label="Prévia do iPhone">
+          <div class="glass">
+            <div class="island"></div>
+            <div class="home"></div>
+            <div class="scenery" aria-hidden="true">
+              <img id="defaultArt" alt="" src="/mare.svg" />
+              <div id="coverStage" hidden><img id="bookCover" alt="" /></div>
+            </div>
+            <div class="status" aria-hidden="true">
+              <span class="time">9:03</span>
+              <div>
+                <svg aria-hidden="true" class="signal"><use href="#u-signal" /></svg
+                ><svg aria-hidden="true" class="wifi"><use href="#u-wifi" /></svg
+                ><svg aria-hidden="true" class="battery"><use href="#u-battery" /></svg>
+              </div>
+            </div>
+            <div id="iapp">
+              <button class="deviceName" id="connectInfo">
+                <svg aria-hidden="true" class="wifi"><use href="#u-wifi" /></svg><span>Meu Kindle</span
+                ><svg aria-hidden="true" class="icon"><use href="#u-down" /></svg>
+              </button>
+              <div class="icontrols" id="icontrols">
+                <div>
+                  <h2>
+                    <button id="ititle" title="Livros e capas">
+                      <span>A casa das marés</span
+                      ><svg class="icon" aria-hidden="true"><use href="#u-down" /></svg>
+                    </button>
+                  </h2>
+                  <p class="position" id="position"></p>
+                </div>
+                <div class="transport">
+                  <button data-step="-1" id="iprev" aria-label="Página anterior">
+                    <svg aria-hidden="true" class="icon"><use href="#u-prev" /></svg></button
+                  ><button id="iplay" class="primary" aria-label="Iniciar leitura">
+                    <svg aria-hidden="true" class="icon"><use href="#u-play" /></svg></button
+                  ><button data-step="1" id="inext" aria-label="Próxima página">
+                    <svg aria-hidden="true" class="icon"><use href="#u-next" /></svg>
+                  </button>
+                </div>
+                <div class="timer">
+                  <div class="track"><div id="bar"></div></div>
+                  <span id="countdown"></span>
+                </div>
+                <div class="phoneSettings">
+                  <div>
+                    <span class="setting"
+                      ><svg aria-hidden="true" class="icon"><use href="#u-clock" /></svg>Intervalo</span
+                    ><span class="smallcontrols"
+                      ><button id="less" aria-label="Diminuir 5 segundos">
+                        <svg aria-hidden="true" class="icon"><use href="#u-minus" /></svg></button
+                      ><button class="speed" id="seconds" aria-label="Editar intervalo">45 s</button
+                      ><button id="more" aria-label="Aumentar 5 segundos">
+                        <svg aria-hidden="true" class="icon"><use href="#u-plus" /></svg></button
+                    ></span>
+                  </div>
+                  <button id="isnooze">
+                    <span class="setting"
+                      ><svg aria-hidden="true" class="icon"><use href="#u-timer" /></svg>Parar após</span
+                    ><span class="end"
+                      ><span class="duration">30 min</span
+                      ><svg aria-hidden="true" class="icon"><use href="#u-chev" /></svg
+                    ></span>
+                  </button>
+                </div>
+              </div>
+              <div hidden id="ipair">
+                <h2 id="pairtitle">Controle desativado</h2>
+                <p id="pairtext"></p>
+                <button class="rose" id="gokindle">Ver painel do Kindle</button>
+                <form hidden id="pairform" novalidate>
+                  <label for="pin">Código do Kindle</label
+                  ><input
+                    type="text"
+                    inputmode="numeric"
+                    required
+                    maxlength="6"
+                    id="pin"
+                    pattern="[0-9]{6}"
+                    placeholder="000000"
+                    autocomplete="off"
+                  />
+                  <p class="error" id="error" role="alert" hidden></p>
+                  <button class="rose" type="submit">Conectar</button>
+                </form>
+                <button class="textlink" id="seeCode">Ver código no Kindle</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="foot">
+      <svg aria-hidden="true" class="icon"><use href="#u-info" /></svg
+      ><span>Simulação local. As duas telas funcionam juntas, sem conectar aparelhos reais.</span>
+    </div>
+    <dialog aria-labelledby="dialogtitle" id="dialog">
+      <div class="between">
+        <h2 id="dialogtitle"></h2>
+        <button class="close" id="close" aria-label="Fechar">
+          <svg aria-hidden="true" class="icon"><use href="#u-close" /></svg>
+        </button>
+      </div>
+      <div id="contents"></div>
+    </dialog>
+    <div class="sr" id="announce" aria-live="polite"></div>
+  </body>
+</html>
