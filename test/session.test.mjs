@@ -2,6 +2,22 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {exchange} from '../lib/sync.mjs';
 const init=()=>({book:0,page:0,interval:45,limit:30,playing:false,seq:0});
+test('O ritmo só pode ser ativado em leitura compatível e não expõe as amostras',async()=>{
+ const send=setup(),reader=await send('create'),phone=await send('join',{},{pin:reader.pin});
+ const state={...init(),book:2,kindle:true,selecting:true,pace:-1,samples:[13,42]};
+ assert.ok((await send('approve',reader,{state,confirm:phone.confirm})).connected);
+ const cmd={action:'adapt',value:1,seq:1};
+ assert.equal((await send('send',phone,cmd)).error,'wait');
+ await send('poll',reader,{state:{...state,selecting:false,pace:undefined}});
+ assert.equal((await send('send',phone,cmd)).error,'invalid');
+ await send('poll',reader,{state:{...state,selecting:false}});
+ assert.equal((await send('send',phone,{...cmd,value:2})).error,'invalid');
+ assert.ok((await send('send',phone,cmd)).sent);
+ await send('poll',reader,{state:{...state,selecting:false,pace:2,seq:1}});
+ const published=(await send('poll',phone)).state;
+ assert.equal(published.pace,2);
+ assert.ok(!('samples' in published));
+});
 test('Leitor Amazon só aceita comandos de página com o livro aberto e não publica dados do livro',async()=>{
  const send=setup(),reader=await send('create'),phone=await send('join',{},{pin:reader.pin});
  const state={...init(),book:2,kindle:true,selecting:true,title:'privado',page:99};

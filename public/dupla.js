@@ -113,6 +113,13 @@
     }
     ["book", "speed", "limit"].forEach(function (id) {
       var n = state[id === "speed" ? "interval" : id];
+      if (id === "speed" && !el(id).querySelector('option[value="' + n + '"]')) {
+        var custom = el("learnedSpeed") || document.createElement("option");
+        custom.id = "learnedSpeed";
+        custom.value = n;
+        custom.textContent = n + " s";
+        el(id).appendChild(custom);
+      }
       if (el(id).value !== String(n)) el(id).value = n;
     });
     var busy = !host && (!connected || selecting || pending !== null || waiting || errors > 0);
@@ -127,6 +134,24 @@
       if (kindle) {
         text("status", selecting ? "Aguardando leitura" : busy ? "Sincronizando…" : state.playing ? "Automático · " + state.interval + " s por página" : "Virada manual");
         text("play",state.playing ? "Pausar" : "Automático");
+      }
+      var supported = kindle && typeof state.pace === "number";
+      show("pacePanel", supported);
+      if (supported && el("adapt")) {
+        var active = state.pace >= 0, learning = active && state.pace < 3;
+        el("adapt").disabled = !!busy;
+        el("adapt").setAttribute("aria-checked", String(active));
+        el("speed").disabled = !!busy || active;
+        show("paceSteps", learning);
+        for (var j = 0; j < 3; j++) el("paceSteps").children[j].className = j < state.pace ? "done" : "";
+        text("paceDetail", selecting ? "Disponível quando o livro estiver aberto." :
+          learning ? state.pace + " de 3 páginas medidas. Toque em → no iPhone ao terminar cada página. Contam intervalos de 8 s a 3 min." :
+          active ? "Seu ritmo é de " + state.interval + " s por página. Avance antes para acelerar ou volte logo após a virada para ler com mais tempo." :
+          "Ative ao começar uma página. Depois de 3 avanços pelo iPhone, a virada automática começa no seu ritmo.");
+        if (learning) {
+          text("play", "Cancelar");
+          if (!busy) text("status", "Aprendendo seu ritmo");
+        }
       }
     }
     text(
@@ -349,7 +374,7 @@
         errors++;
         note(
           r.away
-            ? "O leitor não responde. Mantenha o navegador aberto no Kindle."
+            ? state.kindle ? "O Kindle não respondeu. Confira o Wi-Fi e, se necessário, abra Folheia Kindle de novo." : "O leitor não responde. Mantenha o navegador aberto no Kindle."
             : "Sem comunicação. Tentando de novo…",
         );
         nextPoll = Date.now() + Math.min(6000, errors * 1500);
@@ -417,7 +442,11 @@
     poll();
   }
   input("play", function () {
+    if (!host && state.kindle && state.pace >= 0 && !state.playing) return send("adapt", 0);
     send(state.playing ? "pause" : "play");
+  });
+  input("adapt", function () {
+    send("adapt", state.pace >= 0 ? 0 : 1);
   });
   input("next", function () {
     send("next");

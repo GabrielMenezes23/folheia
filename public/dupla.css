@@ -240,6 +240,47 @@ button:disabled {
   margin-top: 18px;
   font-size: 15px;
 }
+#pacePanel {
+  text-align: left;
+  margin: 12px 0 16px;
+  background: #f8e9e9;
+  border-radius: 16px;
+  padding: 5px 16px 14px;
+}
+#adapt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  line-height: 1.3;
+  padding: 4px 0;
+  margin: 0;
+  text-align: left;
+}
+#adapt span {
+  flex: 0 0 44px;
+  border-radius: 20px;
+  background: #93727c;
+  padding: 3px;
+  box-sizing: border-box;
+}
+#adapt span::before {
+  content: "";
+  display: block;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  background: white;
+}
+#adapt[aria-checked="true"] span {background: #792948}
+#adapt[aria-checked="true"] span::before {transform: translateX(18px)}
+#paceDetail {margin: 0; font-size: 14px; line-height: 1.45; color: #683848}
+#paceSteps {display: flex; gap: 5px; margin: 10px 0 0}
+#paceSteps i {height: 5px; border-radius: 4px; background: #dec6cd; flex: 1}
+#paceSteps i.done {background: #792948}
 #offer,
 #confirm {
   padding: 10px 0;
