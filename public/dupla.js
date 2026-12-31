@@ -217,18 +217,33 @@
     body.seq = state.seq + 1;
     pending = body.seq;
     update();
-    api(body, function (r) {
+    var deadline = Date.now() + 3200;
+    function submit() {
       if (session !== before) return;
+      if (state.seq >= body.seq) {
+        pending = null;
+        update();
+        return;
+      }
+      api(body, done);
+    }
+    function done(r) {
+      if (session !== before) return;
+      if (r.error === "wait" && state.seq < body.seq && Date.now() < deadline && !document.hidden) {
+        setTimeout(submit, 510);
+        return;
+      }
       pending = null;
       if (r.error === "gone") {
         leave("Sessão encerrada. Gere um novo PIN no leitor.", true);
         return;
       }
       if (r.sent && state.seq < r.seq) waiting = Date.now() + 9500;
-      if (r.error && r.error !== "wait") note("Comando não confirmado. Confira a conexão e tente de novo.");
+      if (r.error && state.seq < body.seq) note("Comando não confirmado. Confira a conexão e tente de novo.");
       nextPoll = 0;
       update();
-    });
+    }
+    submit();
   }
   function start() {
     if (session || creating) return;
