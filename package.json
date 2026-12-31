@@ -1,0 +1,12 @@
+{
+  "name": "folheia",
+  "private": true,
+  "type": "module",
+  "version": "0.2.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "4.0.10"
+  }
+}

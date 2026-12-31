@@ -1,5 +1,5 @@
 "use strict";
-const cacheName = "folheia-public-v1";
+const cacheName = "folheia-public-v2";
 const paths = [
   "/",
   "/index.html",
@@ -10,6 +10,12 @@ const paths = [
   "/app.js",
   "/mare.svg",
   "/lua.svg",
+  "/k",
+  "/i",
+  "/dupla.js",
+  "/dupla.css",
+  "/stories.js",
+  "/leitor.webmanifest",
 ];
 self.addEventListener("install", (event) =>
   event.waitUntil(

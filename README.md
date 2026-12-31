@@ -2,9 +2,18 @@
 
 Experimente a leitura automática e um controle de páginas pelo celular. A demonstração funciona no navegador, em português, com dois contos originais.
 
-**Esta é uma simulação em uma única aba.** Ela não acessa a conta Amazon, não controla um Kindle físico e não conecta dois navegadores. O PIN serve para testar a experiência de pareamento. A página é pública.
+**O endereço principal mostra a simulação em uma única aba.** Para testar o controle em aparelhos diferentes, abra [o leitor web](https://folheia-eight.vercel.app/k) em um navegador e [o controle](https://folheia-eight.vercel.app/i) no outro. O Folheia não instala software no sistema do Kindle, não acessa a conta Amazon e só vira as páginas dos contos do próprio site.
 
-## Experimente
+## Dois aparelhos
+
+1. No leitor web, escolha **Conectar iPhone**. No celular, informe o PIN de seis dígitos dentro de dois minutos.
+2. Confira se os quatro números de confirmação são iguais e só então toque em **Autorizar iPhone** no leitor.
+3. Mantenha as duas páginas abertas, com acesso à internet. Troque a página pelo celular e confira o resultado no leitor. Para desligar, escolha **Desconectar**.
+4. **Salvar para leitura offline** tenta guardar os contos no cache de navegadores compatíveis. Pode não estar disponível no Kindle. A função remota sempre precisa de internet.
+
+O serviço usa HTTPS e o cache temporário da Vercel para retransmitir comandos e o estado de leitura dos contos de exemplo. O PIN apenas solicita uma conexão. A autorização usa credenciais distintas em memória. A sessão expira em até uma hora e pode terminar antes se o cache for descartado. Em caso de perda de sessão, gere outro PIN. Não há acesso a fotos pessoais, arquivos da biblioteca ou comandos do sistema.
+
+## Experimente a simulação na página inicial
 
 1. Selecione **Iniciar leitura**. Use as setas do celular para avançar e voltar. No celular, alterne entre as abas **Kindle** e **iPhone**.
 2. Em **Livros e capas**, escolha *O jardim da lua*. Observe a mudança no título, na capa e no número de páginas. Volte para *A casa das marés* para retomar a página anterior.
@@ -27,10 +36,10 @@ Por exemplo, na raiz do repositório, com Python 3 instalado, execute
 python -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Abra [localhost:8000](http://localhost:8000). Não há dependências de execução ou variáveis de ambiente. A Vercel serve o diretório `public/`. A configuração de cabeçalhos fica em `vercel.json`.
+Abra [localhost:8000](http://localhost:8000) para a simulação estática. Para as rotas de dois aparelhos, use o ambiente da Vercel com a função em `api/sync.js`. Rode `npm ci` e `npm test` para testar a lógica de autorização e expiração localmente.
 
 ## Limites da integração
 
-Um controle real exigiria um componente autorizado no leitor, capaz de receber comandos, informar qual livro está aberto e fornecer a miniatura quando disponível. A sessão precisaria de autorização no leitor, expiração e revogação. A validação local do PIN desta demonstração não deve ser usada como autenticação de um serviço real.
+O leitor web só pode controlar a página aberta no navegador. Não há integração com a leitura nativa do Kindle ou com o Kindle Unlimited. O teste em navegadores não confirma compatibilidade em um aparelho físico.
 
 O projeto é independente e não tem vínculo com a Amazon ou a Apple.
